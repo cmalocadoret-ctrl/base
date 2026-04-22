@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Présentation Achats — Ludo-pédagogie</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1100px;
+  width: 100%;
+  text-align: center;
+  animation: fadeInUp .8s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+
+.header-section {
+  margin-bottom: 60px;
+}
+
+.master-label {
+  display: inline-block;
+  background: rgba(127,119,221,.2);
+  border: 1px solid rgba(127,119,221,.4);
+  color: #AFA9EC;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+
+h1.main-title {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #7F77DD, #5DCAA5, #FAC775);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  font-size: 22px;
+  color: rgba(255,255,255,.75);
+  font-weight: 400;
+  max-width: 700px;
+  margin: 0 auto 16px;
+  line-height: 1.5;
+}
+
+.tagline {
+  font-size: 16px;
+  color: rgba(255,255,255,.5);
+  font-style: italic;
+  margin-top: 8px;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.game-card {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 24px;
+  padding: 40px 32px;
+  cursor: pointer;
+  transition: all .3s ease;
+  text-decoration: none;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #7F77DD, #5DCAA5);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.game-card.game-2::before {
+  background: linear-gradient(90deg, #EF9F27, #D85A30);
+}
+
+.game-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255,255,255,.08);
+  border-color: rgba(127,119,221,.5);
+  box-shadow: 0 20px 50px rgba(0,0,0,.4);
+}
+
+.game-card:hover::before {
+  opacity: 1;
+}
+
+.game-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.game-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.game-author {
+  font-size: 14px;
+  color: rgba(255,255,255,.5);
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.game-desc {
+  font-size: 15px;
+  color: rgba(255,255,255,.75);
+  line-height: 1.6;
+  margin-bottom: 28px;
+  flex-grow: 1;
+}
+
+.game-btn {
+  background: #7F77DD;
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-card.game-1 .game-btn { background: #7F77DD; }
+.game-card.game-2 .game-btn { background: #EF9F27; color: #412402; }
+
+.game-card:hover .game-btn {
+  transform: scale(1.05);
+}
+
+.game-card.game-1:hover .game-btn { background: #534AB7; }
+.game-card.game-2:hover .game-btn { background: #FAC775; }
+
+.footer {
+  margin-top: 60px;
+  font-size: 14px;
+  color: rgba(255,255,255,.4);
+}
+
+.decoration {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .3;
+  pointer-events: none;
+}
+
+.deco-1 {
+  width: 400px;
+  height: 400px;
+  background: #7F77DD;
+  top: -100px;
+  left: -100px;
+}
+
+.deco-2 {
+  width: 500px;
+  height: 500px;
+  background: #1D9E75;
+  bottom: -150px;
+  right: -150px;
+}
+
+@media (max-width: 900px) {
+  h1.main-title { font-size: 40px; }
+  .subtitle { font-size: 18px; }
+  .games-grid { grid-template-columns: 1fr; gap: 20px; }
+  .game-card { padding: 32px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="decoration deco-1"></div>
+<div class="decoration deco-2"></div>
+
+<div class="container">
+
+  <div class="header-section">
+    <div class="master-label">Master Management de projets logistiques</div>
+    <h1 class="main-title">La fonction achats<br>par la pratique</h1>
+    <p class="subtitle">Deux jeux pédagogiques pour découvrir et expérimenter les enjeux de la négociation et des achats en entreprise</p>
+    <p class="tagline">Une restitution de connaissance par la ludo-pédagogie</p>
+  </div>
+
+  <div class="games-grid">
+
+    <a href="https://cmalocadoret-ctrl.github.io/n-gociations/" target="_blank" class="game-card game-1">
+      <div class="game-icon">🎯</div>
+      <div class="game-title">Jeu 1 — Négociations</div>
+      <div class="game-author">Présenté par mon collègue</div>
+      <div class="game-desc">Un premier jeu interactif pour aborder les fondamentaux de la négociation et expérimenter différentes situations.</div>
+      <button class="game-btn">Lancer le jeu →</button>
+    </a>
+
+    <a href="https://novatek-procurement-lab.web.app" target="_blank" class="game-card game-2">
+      <div class="game-icon">🏭</div>
+      <div class="game-title">Jeu 2 — Procurement Lab</div>
+      <div class="game-author">Novatek Procurement Lab</div>
+      <div class="game-desc">Un jeu de simulation sur les achats en entreprise, pour mettre en pratique les concepts clés de la fonction achats.</div>
+      <button class="game-btn">Lancer le jeu →</button>
+    </a>
+
+  </div>
+
+  <div class="footer">
+    Cliquez sur l'un des deux jeux pour commencer la session
+  </div>
+
+</div>
+
+</body>
+</html>
